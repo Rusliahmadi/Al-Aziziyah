@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Daftar Santri</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+    }
+
+    h1 {
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    th, td {
+      padding: 8px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f0f0f0;
+    }
+
+    .filter-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filter-kecil {
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 4px 8px;
+      background-color: #fff;
+    }
+
+    .search-container input {
+      border: none;
+      outline: none;
+      padding: 4px 8px;
+      font-size: 14px;
+      width: 180px;
+    }
+
+    .search-icon {
+      margin-right: 5px;
+      color: #888;
+      font-size: 16px;
+    }
+
+    .menu-container {
+      position: relative;
+      display: inline-block;
+      margin-left: auto;
+    }
+
+    .menu-toggle {
+      font-size: 20px;
+      background-color: transparent;
+      color: #000;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    .menu-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 36px;
+      background-color: white;
+      border: 1px solid #ddd;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 10px;
+      border-radius: 6px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 160px;
+    }
+
+    .menu-dropdown button,
+    .menu-dropdown a > button {
+      background-color: #349890;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .menu-dropdown button:hover,
+    .menu-dropdown a > button:hover {
+      background-color: #2e7f79;
+    }
+
+    .menu-container.show .menu-dropdown {
+      display: flex;
+    }
+
+    .btn-edit {
+      background-color: #eee;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .nama-santri-link {
+      text-decoration: none;
+      color: #000;
+    }
+
+    .nama-santri-link:hover {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+ 
+    <div id="navbar"></div>
+
+  <h1>Daftar Santri Aktif</h1>
+
+  <div class="filter-container">
+    <div class="filter-item">
+      <label for="filterKelas">Kelas:</label>
+      <select id="filterKelas" class="filter-kecil">
+        <option value="">Semua Kelas</option>
+      </select>
+    </div>
+
+    <div class="filter-item">
+      <label for="filterKelompok">Kelompok:</label>
+      <select id="filterKelompok" class="filter-kecil">
+        <option value="">Semua Kelompok</option>
+      </select>
+    </div>
+
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchSantri" placeholder="Cari Santri" />
+    </div>
+
+    <div class="menu-container">
+      <button class="menu-toggle">⋮</button>
+      <div class="menu-dropdown">
+        <button id="btn-input-santri">Tambah Santri</button>
+        <a href="management-santri.html"><button>Kelola Santri</button></a>
+        <a href="raport.html"><button>Raport</button></a>
+      </div>
+    </div>
+  </div>
+
+  <table id="table-santri">
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Panggilan</th>
+        <th>JK</th>
+        <th>Tanggal Lahir</th>
+        <th>Orang Tua / Wali</th>
+        <th>Alamat</th>
+        <th>Tanggal Masuk</th>
+        <th>Kelas Utama</th>
+        <th>Kelas Extra</th>
+        <th>Kelompok</th>
+        <th>Status</th>
+        <th>Opsi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Data dari JS akan dimasukkan di sini -->
+    </tbody>
+  </table>
+
+  <script>
+    // Toggle menu dropdown
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuContainer = document.querySelector('.menu-container');
+      const menuToggle = document.querySelector('.menu-toggle');
+
+      menuToggle.addEventListener('click', () => {
+        menuContainer.classList.toggle('show');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menuContainer.contains(e.target)) {
+          menuContainer.classList.remove('show');
+        }
+      });
+    });
+  </script>
+
+  <!-- Script utama -->
+  <script src="/scripts/load-navbar.js"></script>
+  <script src="/scripts/santri.js"></script>
+</body>
+</html>

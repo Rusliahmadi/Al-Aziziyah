@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jadwal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* BUNGKUS TABEL AGAR RESPONSIF */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+/* TABEL FIT LAYAR & FONT RESPONSIF */
+#table-jadwal {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* Agar kolom proporsional */
+  font-size: 12px; /* Ukuran font responsif */
+}
+
+/* GAYA KOLOM */
+#table-jadwal th,
+#table-jadwal td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.jadwal-guru {
+    color: black;
+    font-weight: normal;
+    cursor: pointer;
+    text-decoration: none;
+    transition: font-weight 0.2s;
+  }
+
+  .jadwal-guru:hover {
+    font-weight: bold;
+  }
+  </style>
+
+</head>
+<body>
+  <div id="navbar"></div>
+  <h1>Jadwal KBM</h1>
+
+  <button onclick="window.location.href='input-jadwal.html'">➕</button>
+
+  <div class="table-wrapper">
+  <table id="table-jadwal">
+    <thead>
+      <tr>
+        <!-- Header akan dibuat dinamis oleh JS -->
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+      <!-- Isi tabel akan dibuat dinamis oleh JS -->
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <script src="/scripts/load-navbar.js"></script>
+  <script src="/scripts/jadwal.js"></script>
+</body>
+</html>

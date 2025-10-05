@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rekap Jurnal Kelas</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <h1>Rekap Jurnal Kelas</h1>
+
+  <div>
+    <label for="filterGuru">Filter Guru:</label>
+    <select id="filterGuru">
+      <option value="">-- Semua Guru --</option>
+    </select>
+
+    <label for="filterKelas">Filter Kelas:</label>
+    <select id="filterKelas">
+      <option value="">-- Semua Kelas --</option>
+    </select>
+
+    <button id="export-excel">
+      <td style="width: 2px;">
+            <img src="/assets/exel.png" alt="Logo" style="height: 28px;">
+          </td>
+    </button>
+    <a href="./rekap-materi.html"><button>📊</button></a>
+  </div>
+
+  <table border="1" cellpadding="10" cellspacing="0" id="tabel-jurnal">
+  <thead>
+    <tr>
+      <th>Tanggal</th>
+      <th>Kelas</th>
+      <th>Guru</th>
+      <th>Sesi</th>
+      <th>Mulai</th>
+      <th>Selesai</th>
+      <th>Durasi</th>
+      <th>Materi</th>
+      <th>Hal</th>
+      <th>Ayat</th>
+      <th>Target</th>
+      <th>Tercapai</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+  <script src="/scripts/load-navbar.js"></script>
+  <script src="/scripts/rekap-jurnal.js" defer></script>
+</body>
+</html>

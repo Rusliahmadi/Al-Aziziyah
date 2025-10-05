@@ -1,0 +1,22 @@
+<table border="1" style="border-collapse: collapse; text-align: center;">
+  <thead>
+    <tr>
+      <th>Hari</th>
+      <% kelasList.forEach(kelas => { %>
+        <th><%= kelas %></th>
+      <% }) %>
+    </tr>
+  </thead>
+  <tbody>
+    <% hariList.forEach(hari => { %>
+      <tr>
+        <td><%= hari %></td>
+        <% kelasList.forEach(kelas => { %>
+          <td>
+            <%= jadwalMap[hari] && jadwalMap[hari][kelas] ? jadwalMap[hari][kelas] : '' %>
+          </td>
+        <% }) %>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

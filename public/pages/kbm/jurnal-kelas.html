@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Jurnal Kelas</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <h1>📝 Jurnal Kelas</h1>
+
+  <form id="form-jurnal">
+  <label>Tanggal: <input type="date" id="tanggal" required></label><br>
+  <label>Hari: <input type="text" id="hari" readonly></label><br>
+
+  <label>Kelas: 
+    <select id="kelas" required></select>
+  </label><br>
+
+  <label>Sesi: 
+    <select id="sesi" required>
+      <option value="">-- Pilih Sesi --</option>
+      <option value="Pagi">Pagi</option>
+      <option value="Siang">Siang</option>
+      <option value="Malam & Ba'da Subuh">Malam & Ba'da Subuh</option>
+    </select>
+  </label><br>
+
+  <label>Guru: <input type="text" id="guru" readonly></label><br>
+
+  <label>
+    <input type="checkbox" id="kelasKosong">
+    Kelas Kosong / Guru Tidak Hadir
+  </label><br>
+
+  <label>Jam Mulai: <input type="time" id="jam_mulai" required></label><br>
+  <label>Jam Selesai: <input type="time" id="jam_selesai" required></label><br>
+
+  <label>Materi: 
+    <select id="materi" required></select>
+  </label><br>
+
+  <label>Mulai Halaman: <input type="number" id="mulai_hal"></label><br>
+  <label>Mulai Ayat/Baris: <input type="text" id="mulai_ayat"></label><br>
+  <label>Sampai Halaman: <input type="number" id="sampai_hal"></label><br>
+  <label>Sampai Ayat/Baris: <input type="text" id="sampai_ayat"></label><br>
+  <label>Target Halaman: <input type="number" id="target_halaman" readonly></label><br>
+  <label>Halaman Dicapai: <input type="number" id="halaman_dicapai"></label><br>
+  <label>Status: <input type="text" id="status" readonly></label><br>
+
+  <button type="submit">💾 Simpan</button>
+  <button type="reset">❌ Reset</button>
+</form>
+
+
+  <script src="/scripts/load-navbar.js"></script>
+  <script src="/scripts/jurnal-kelas.js"></script>
+</body>
+</html>

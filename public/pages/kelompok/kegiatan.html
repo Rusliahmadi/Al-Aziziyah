@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Absen Kegiatan Kelompok</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    /* Supaya tabel tidak melebar penuh dan punya jarak */
+#tabelHasilAbsen {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  table-layout: auto; /* agar kolom menyesuaikan isi */
+}
+
+/* Tambahkan padding ke cell tabel supaya tidak mepet */
+#tabelHasilAbsen th,
+#tabelHasilAbsen td {
+  padding: 10px 12px;
+}
+
+/* Supaya tabel muncul di bawah form dengan jarak yang cukup */
+#tabelHasilAbsen {
+  margin-top: 15px;
+}
+  </style>
+</head>
+<body>
+  <div id="navbar"></div>
+  <h2>Absen Kegiatan Wali-Wali</h2>
+
+  <label for="viewTanggal">Tanggal:</label>
+  <input type="date" id="viewTanggal">
+
+  <label for="viewKelompok">Kelompok:</label>
+  <select id="viewKelompok" disabled>
+    <option value="">-- Pilih Kelompok --</option>
+  </select>
+
+  <label for="viewKegiatan">Kegiatan:</label>
+  <select id="viewKegiatan" disabled>
+    <option value="">-- Pilih Kegiatan --</option>
+    <option value="nasehat">Wali-wali Nasehat</option>
+    <option value="bacaan">Wali-wali Bacaan</option>
+  </select>
+
+    <button id="tampilkanBtn" disabled>Tampilkan</button>
+
+    <div id="loading" style="display:none; margin: 10px 0; font-weight: bold;">
+    Loading data, mohon tunggu...
+    </div>
+
+    <div id="pesanKosong" style="display:none; margin: 10px 0; color: red; font-weight: bold;">
+    Data tidak ditemukan.
+    </div>
+
+    <table id="tabelHasilAbsen" style="display:none;">
+    <thead>
+        <tr>
+        <th>Nama</th>
+        <th>Dapukan</th>
+        <th>Keterangan</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+    </table>
+
+  <script src="/scripts/load-navbar.js"></script>
+  <script src="/scripts/kegiatan.js"></script>
+</body>
+</html>

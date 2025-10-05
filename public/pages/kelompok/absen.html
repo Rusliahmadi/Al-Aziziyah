@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Absensi Kegiatan Kelompok</title>
+  <style>
+  table#tabelAbsensi {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 20px;
+  }
+
+  table#tabelAbsensi th,
+  table#tabelAbsensi td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  table#tabelAbsensi th:nth-child(1),
+  table#tabelAbsensi td:nth-child(1) {
+    width: 50%;
+  }
+
+  table#tabelAbsensi th:nth-child(2),
+  table#tabelAbsensi td:nth-child(2) {
+    width: 25%;
+  }
+
+  table#tabelAbsensi th:nth-child(3),
+  table#tabelAbsensi td:nth-child(3) {
+    width: 25%;
+  }
+
+  /* ✅ Perbaikan radio button dan label sejajar */
+  td[data-nama] {
+    white-space: nowrap;
+  }
+
+  td[data-nama] label {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 20px;
+  }
+
+  td[data-nama] input[type="radio"] {
+    margin-right: 5px;
+  }
+  </style>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+  <h1>Absensi Kegiatan Kelompok</h1>
+
+  <div>
+    <label for="inputTanggal">Tanggal:</label>
+    <input type="date" id="inputTanggal" />
+  </div>
+
+  <div style="margin-top: 10px;">
+    <label for="filterKelompok">Pilih Kelompok:</label>
+    <select id="filterKelompok" disabled>
+      <option value="">-- Pilih Kelompok --</option>
+    </select>
+  </div>
+
+  <div style="margin-top: 10px;">
+    <label for="filterKegiatan">Pilih Kegiatan:</label>
+    <select id="filterKegiatan" disabled>
+      <option value="">-- Pilih Kegiatan --</option>
+      <option value="nasehat">Wali-wali Nasehat</option>
+      <option value="bacaan">Wali-wali Bacaan</option>
+    </select>
+  </div>
+
+  <table id="tabelAbsensi">
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Peran</th>
+        <th>Keterangan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Data anggota akan muncul di sini -->
+    </tbody>
+  </table>
+
+  <button id="simpanAbsen">Simpan Absen</button>
+
+  <script src="/scripts/load-navbar.js"></script>
+  <script src="/scripts/absen-kelompok.js"></script>
+</body>
+</html>
